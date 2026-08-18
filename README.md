@@ -22,3 +22,15 @@ In a manufacturing company, multiple teams work with the same business data:
 SmartERP connects these activities in one application.
 
 Instead of maintaining separate Excel sheets or disconnected tools, the system uses a central PostgreSQL database. When inventory changes, procurement, production, warehouse, finance, and dashboards can access the updated information through APIs.
+
+---
+
+## Business Problem
+
+Many small and mid-sized manufacturing companies manage operations using disconnected spreadsheets, emails, and separate applications.
+
+This creates problems such as:
+
+- Inventory records are outdated.
+- Production teams discover material shortages too late.
+- Purchase requests are delayed because approvals happen manually.
