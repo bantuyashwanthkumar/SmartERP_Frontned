@@ -34,3 +34,15 @@ This creates problems such as:
 - Inventory records are outdated.
 - Production teams discover material shortages too late.
 - Purchase requests are delayed because approvals happen manually.
+- Suppliers’ delivery status is not visible to production teams.
+- Managers cannot easily see delayed orders, stockouts, or pending approvals.
+- Important actions are not properly tracked in an audit trail.
+- Reports require manual data collection from multiple sources.
+
+SmartERP solves these problems by providing a connected ERP workflow with role-based access, approval management, real-time inventory updates, production tracking, procurement automation, and AI-assisted decision support.
+
+---
+
+## Key Features
+
+### Authentication and Authorization
