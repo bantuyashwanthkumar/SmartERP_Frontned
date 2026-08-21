@@ -58,3 +58,15 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 
 - Products.
 - Raw materials.
+- Suppliers.
+- Warehouses.
+- Users.
+- Roles and permissions.
+- Bills of materials.
+- Units of measure.
+- Item categories.
+
+### Inventory Management
+
+- Stock quantity by product, raw material, warehouse, and location.
+- Inventory transactions.
