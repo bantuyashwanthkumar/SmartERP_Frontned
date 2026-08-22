@@ -70,3 +70,15 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 
 - Stock quantity by product, raw material, warehouse, and location.
 - Inventory transactions.
+- Stock-in and stock-out movements.
+- Safety-stock levels.
+- Low-stock alerts.
+- Reorder-point notifications.
+- Stock-aging and movement history.
+- Inventory reserved for sales and production orders.
+
+### Sales Order Management
+
+- Create customer sales orders.
+- Add multiple products to an order.
+- Check available finished-goods inventory.
