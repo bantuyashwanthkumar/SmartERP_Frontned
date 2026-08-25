@@ -106,3 +106,15 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 - Define bills of materials.
 - Calculate required raw materials.
 - Check material availability.
+- Create work orders.
+- Issue raw materials to production.
+- Track work-in-progress.
+- Record production completion.
+- Perform quality checks.
+- Add finished goods to inventory.
+- Track production delays and bottlenecks.
+
+### Warehouse Management
+
+- Manage warehouses and storage locations.
+- Receive goods against purchase orders.
