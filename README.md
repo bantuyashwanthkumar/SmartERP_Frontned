@@ -118,3 +118,15 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 
 - Manage warehouses and storage locations.
 - Receive goods against purchase orders.
+- Record inventory movements.
+- Pick and pack sales orders.
+- Track stock by warehouse and location.
+- Maintain inventory transaction history.
+
+### Approval Workflow
+
+- Purchase requisition approval.
+- Purchase order approval.
+- Production order approval.
+- Configurable approval limits.
+- Approver comments.
