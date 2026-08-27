@@ -130,3 +130,15 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 - Production order approval.
 - Configurable approval limits.
 - Approver comments.
+- Approval history.
+- Audit trail for every approval action.
+
+### Finance and Reporting
+
+- Customer invoices.
+- Supplier invoices.
+- Payments and receivables.
+- Purchase costs.
+- Production material costs.
+- Pending supplier liabilities.
+- Sales revenue reporting.
