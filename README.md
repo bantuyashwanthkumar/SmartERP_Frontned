@@ -154,3 +154,15 @@ SmartERP solves these problems by providing a connected ERP workflow with role-b
 - Delayed customer orders.
 - Supplier on-time delivery percentage.
 - Inventory turnover.
+- Stockout risk.
+- Production completion rate.
+- Material shortage summary.
+
+### AI Assistant
+
+The AI assistant helps users understand ERP data and take action safely.
+
+It can answer questions such as:
+
+- “Which raw materials will run out this week?”
+- “Why is production order PO-102 delayed?”
