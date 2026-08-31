@@ -178,3 +178,15 @@ Important rule: the AI assistant can **read data and recommend actions**, but it
 The AI workflow is designed with safety and auditability in mind.
 
 ```text
+User asks a question
+        ↓
+AI understands the intent
+        ↓
+AI retrieves relevant ERP data
+        ↓
+AI generates an answer and recommendation
+        ↓
+User reviews the recommendation
+        ↓
+User approves or rejects the action
+        ↓
