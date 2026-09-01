@@ -190,3 +190,15 @@ User reviews the recommendation
         ↓
 User approves or rejects the action
         ↓
+Approved action is executed through a controlled API
+        ↓
+Audit log records the action
+```
+
+---
+
+## Technology Stack
+
+### Backend
+
+- Python 3.11+
