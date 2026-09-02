@@ -202,3 +202,15 @@ Audit log records the action
 ### Backend
 
 - Python 3.11+
+- FastAPI
+- Pydantic
+- SQLAlchemy 2.0
+- PostgreSQL
+- Alembic
+- JWT authentication
+- Passlib / bcrypt
+- Uvicorn
+- Pytest
+- Docker
+
+### Frontend
