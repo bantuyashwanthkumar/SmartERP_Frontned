@@ -214,3 +214,15 @@ Audit log records the action
 - Docker
 
 ### Frontend
+
+- React 18+
+- TypeScript
+- Vite
+- React Router
+- Axios
+- TanStack React Query
+- React Hook Form
+- Zod
+- Tailwind CSS
+- shadcn/ui or Material UI
+- Recharts
