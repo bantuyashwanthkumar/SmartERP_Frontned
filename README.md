@@ -226,3 +226,15 @@ Audit log records the action
 - Tailwind CSS
 - shadcn/ui or Material UI
 - Recharts
+- Vitest
+- React Testing Library
+
+### AI
+
+- OpenAI API or Anthropic API
+- Retrieval-Augmented Generation (RAG)
+- Function calling / tool use
+- Human approval workflow
+- Audit trail
+
+### DevOps
