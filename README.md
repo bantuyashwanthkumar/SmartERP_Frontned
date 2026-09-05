@@ -238,3 +238,15 @@ Audit log records the action
 - Audit trail
 
 ### DevOps
+
+- Docker
+- Docker Compose
+- GitHub Actions
+- PostgreSQL container
+- Environment variables
+- CI/CD pipeline
+- Render, Railway, AWS, Azure, or any cloud platform
+
+---
+
+## System Architecture
