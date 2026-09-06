@@ -250,3 +250,15 @@ Audit log records the action
 ---
 
 ## System Architecture
+
+```text
+React + TypeScript Frontend
+        ↓
+Axios / REST API calls
+        ↓
+FastAPI Backend
+        ↓
+Service Layer
+        ↓
+Repository Layer
+        ↓
