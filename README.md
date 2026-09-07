@@ -262,3 +262,15 @@ Service Layer
         ↓
 Repository Layer
         ↓
+SQLAlchemy ORM
+        ↓
+PostgreSQL Database
+
+AI Assistant
+        ↓
+FastAPI AI Service
+        ↓
+LLM + RAG + ERP Data
+        ↓
+User Approval
+        ↓
