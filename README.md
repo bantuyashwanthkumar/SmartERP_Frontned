@@ -274,3 +274,15 @@ LLM + RAG + ERP Data
         ↓
 User Approval
         ↓
+ERP Action API
+```
+
+---
+
+## Folder Structure
+
+```text
+smarterp/
+├── backend/
+│   ├── app/
+│   │   ├── main.py
