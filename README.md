@@ -298,3 +298,15 @@ smarterp/
 │   │   ├── models/
 │   │   │   ├── user.py
 │   │   │   ├── role.py
+│   │   │   ├── product.py
+│   │   │   ├── raw_material.py
+│   │   │   ├── supplier.py
+│   │   │   ├── warehouse.py
+│   │   │   ├── inventory.py
+│   │   │   ├── inventory_transaction.py
+│   │   │   ├── sales_order.py
+│   │   │   ├── sales_order_line.py
+│   │   │   ├── purchase_requisition.py
+│   │   │   ├── purchase_requisition_line.py
+│   │   │   ├── purchase_order.py
+│   │   │   ├── purchase_order_line.py
