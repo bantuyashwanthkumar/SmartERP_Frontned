@@ -322,3 +322,15 @@ smarterp/
 │   │   │   ├── audit_log.py
 │   │   │   ├── ai_conversation.py
 │   │   │   └── ai_recommendation.py
+│   │   ├── schemas/
+│   │   │   ├── user.py
+│   │   │   ├── auth.py
+│   │   │   ├── product.py
+│   │   │   ├── inventory.py
+│   │   │   ├── supplier.py
+│   │   │   ├── sales_order.py
+│   │   │   ├── purchase_requisition.py
+│   │   │   ├── purchase_order.py
+│   │   │   ├── goods_receipt.py
+│   │   │   ├── production_order.py
+│   │   │   ├── invoice.py
