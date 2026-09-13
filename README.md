@@ -334,3 +334,15 @@ smarterp/
 │   │   │   ├── goods_receipt.py
 │   │   │   ├── production_order.py
 │   │   │   ├── invoice.py
+│   │   │   ├── dashboard.py
+│   │   │   └── ai.py
+│   │   ├── api/
+│   │   │   ├── v1/
+│   │   │   │   ├── auth.py
+│   │   │   │   ├── users.py
+│   │   │   │   ├── products.py
+│   │   │   │   ├── raw_materials.py
+│   │   │   │   ├── suppliers.py
+│   │   │   │   ├── warehouses.py
+│   │   │   │   ├── inventory.py
+│   │   │   │   ├── sales_orders.py
