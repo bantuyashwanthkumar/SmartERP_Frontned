@@ -346,3 +346,15 @@ smarterp/
 │   │   │   │   ├── warehouses.py
 │   │   │   │   ├── inventory.py
 │   │   │   │   ├── sales_orders.py
+│   │   │   │   ├── purchase_requisitions.py
+│   │   │   │   ├── purchase_orders.py
+│   │   │   │   ├── goods_receipts.py
+│   │   │   │   ├── production_orders.py
+│   │   │   │   ├── bills_of_material.py
+│   │   │   │   ├── work_orders.py
+│   │   │   │   ├── quality_checks.py
+│   │   │   │   ├── invoices.py
+│   │   │   │   ├── dashboard.py
+│   │   │   │   └── ai_assistant.py
+│   │   │   └── router.py
+│   │   ├── services/
