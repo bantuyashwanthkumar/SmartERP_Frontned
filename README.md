@@ -358,3 +358,15 @@ smarterp/
 │   │   │   │   └── ai_assistant.py
 │   │   │   └── router.py
 │   │   ├── services/
+│   │   │   ├── auth_service.py
+│   │   │   ├── user_service.py
+│   │   │   ├── inventory_service.py
+│   │   │   ├── procurement_service.py
+│   │   │   ├── production_service.py
+│   │   │   ├── sales_service.py
+│   │   │   ├── warehouse_service.py
+│   │   │   ├── finance_service.py
+│   │   │   ├── approval_service.py
+│   │   │   ├── dashboard_service.py
+│   │   │   └── ai_service.py
+│   │   ├── repositories/
