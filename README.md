@@ -394,3 +394,15 @@ smarterp/
 │   │   ├── test_procurement.py
 │   │   ├── test_production.py
 │   │   └── test_ai.py
+│   ├── .env.example
+│   ├── requirements.txt
+│   ├── Dockerfile
+│   └── alembic.ini
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── main.tsx
+│   │   ├── App.tsx
+│   │   ├── api/
+│   │   │   ├── axiosClient.ts
