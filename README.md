@@ -406,3 +406,15 @@ smarterp/
 │   │   ├── App.tsx
 │   │   ├── api/
 │   │   │   ├── axiosClient.ts
+│   │   │   ├── authApi.ts
+│   │   │   ├── inventoryApi.ts
+│   │   │   ├── procurementApi.ts
+│   │   │   ├── productionApi.ts
+│   │   │   ├── salesApi.ts
+│   │   │   ├── dashboardApi.ts
+│   │   │   └── aiApi.ts
+│   │   ├── types/
+│   │   │   ├── user.ts
+│   │   │   ├── product.ts
+│   │   │   ├── inventory.ts
+│   │   │   ├── supplier.ts
