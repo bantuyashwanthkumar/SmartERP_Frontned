@@ -430,3 +430,15 @@ smarterp/
 │   │   │   │   ├── hooks/
 │   │   │   │   └── pages/
 │   │   │   ├── dashboard/
+│   │   │   ├── inventory/
+│   │   │   ├── sales/
+│   │   │   ├── procurement/
+│   │   │   ├── warehouse/
+│   │   │   ├── production/
+│   │   │   ├── quality/
+│   │   │   ├── finance/
+│   │   │   ├── admin/
+│   │   │   └── ai-assistant/
+│   │   ├── components/
+│   │   │   ├── ui/
+│   │   │   ├── layout/
