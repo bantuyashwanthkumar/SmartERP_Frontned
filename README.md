@@ -442,3 +442,15 @@ smarterp/
 │   │   ├── components/
 │   │   │   ├── ui/
 │   │   │   ├── layout/
+│   │   │   ├── tables/
+│   │   │   ├── forms/
+│   │   │   ├── charts/
+│   │   │   └── common/
+│   │   ├── hooks/
+│   │   │   ├── useAuth.ts
+│   │   │   ├── usePagination.ts
+│   │   │   └── usePermissions.ts
+│   │   ├── context/
+│   │   │   └── AuthContext.tsx
+│   │   ├── routes/
+│   │   │   ├── AppRoutes.tsx
