@@ -454,3 +454,15 @@ smarterp/
 │   │   │   └── AuthContext.tsx
 │   │   ├── routes/
 │   │   │   ├── AppRoutes.tsx
+│   │   │   ├── ProtectedRoute.tsx
+│   │   │   └── RoleRoute.tsx
+│   │   ├── utils/
+│   │   ├── constants/
+│   │   └── styles/
+│   ├── .env.example
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── vite.config.ts
+│   └── Dockerfile
+│
+├── docker-compose.yml
