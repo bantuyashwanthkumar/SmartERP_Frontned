@@ -478,3 +478,15 @@ smarterp/
 ```
 
 ---
+
+## ERP Business Workflow
+
+### Complete End-to-End Flow
+
+```text
+Customer places sales order
+        ↓
+Sales order created
+        ↓
+System checks finished-goods inventory
+        ↓
