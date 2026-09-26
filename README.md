@@ -490,3 +490,15 @@ Sales order created
         ↓
 System checks finished-goods inventory
         ↓
+Stock available?
+        ↓
+Yes → Reserve stock → Pick → Pack → Ship → Invoice
+        ↓
+No → Create production requirement
+        ↓
+Create production order
+        ↓
+Read bill of materials
+        ↓
+Calculate required raw materials
+        ↓
