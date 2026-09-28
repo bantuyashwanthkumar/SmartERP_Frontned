@@ -514,3 +514,15 @@ Purchase manager approves requisition
         ↓
 Buyer creates purchase order
         ↓
+Supplier confirms and ships material
+        ↓
+Warehouse records goods receipt
+        ↓
+Inventory increases
+        ↓
+Production starts
+        ↓
+Raw materials are issued to production
+        ↓
+Finished goods are created
+        ↓
