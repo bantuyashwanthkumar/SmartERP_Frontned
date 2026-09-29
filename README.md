@@ -526,3 +526,15 @@ Raw materials are issued to production
         ↓
 Finished goods are created
         ↓
+Customer sales order is fulfilled
+        ↓
+Customer invoice is generated
+```
+
+---
+
+## Detailed Workflow
+
+### 1. Customer Places Order
+
+A customer orders 500 units of Product A.
