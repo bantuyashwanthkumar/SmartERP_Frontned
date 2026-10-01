@@ -550,3 +550,15 @@ Status: Created
 The system checks whether 500 finished units are available.
 
 ### 2. Inventory Check
+
+If only 100 units are available:
+
+```text
+Required quantity: 500 units
+Available quantity: 100 units
+Shortage: 400 units
+```
+
+The system creates a production requirement.
+
+### 3. Production Planning
