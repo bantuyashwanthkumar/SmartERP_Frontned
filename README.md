@@ -562,3 +562,15 @@ Shortage: 400 units
 The system creates a production requirement.
 
 ### 3. Production Planning
+
+The production planner creates a production order.
+
+```text
+Production Order PO-102
+Product: Product A
+Quantity: 500 units
+Status: Planned
+```
+
+The system reads the bill of materials.
+
