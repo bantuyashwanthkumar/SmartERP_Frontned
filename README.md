@@ -574,3 +574,15 @@ Status: Planned
 
 The system reads the bill of materials.
 
+```text
+To produce 500 units of Product A:
+Raw Material X: 1,000 units
+Component Y: 500 units
+Machine M1: 2 hours
+Labor: 10 hours
+```
+
+### 4. Material Shortage Detection
+
+Suppose Raw Material X is short.
+
