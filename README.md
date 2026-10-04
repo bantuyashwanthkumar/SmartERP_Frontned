@@ -586,3 +586,15 @@ Labor: 10 hours
 
 Suppose Raw Material X is short.
 
+```text
+Required Raw Material X: 1,000 units
+Available Raw Material X: 400 units
+Shortage: 600 units
+```
+
+The system creates a purchase requisition.
+
+```text
+Purchase Requisition PR-201
+Item: Raw Material X
+Quantity: 600 units
