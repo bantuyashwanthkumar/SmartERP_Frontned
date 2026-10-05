@@ -598,3 +598,15 @@ The system creates a purchase requisition.
 Purchase Requisition PR-201
 Item: Raw Material X
 Quantity: 600 units
+Required Date: 20 November
+Requested By: Production Planner
+Reason: Production Order PO-102
+Status: Pending Approval
+```
+
+### 5. Requisition Approval
+
+The purchase manager reviews the requisition.
+
+```text
+PR-201
