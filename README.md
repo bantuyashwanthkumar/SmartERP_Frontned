@@ -610,3 +610,15 @@ The purchase manager reviews the requisition.
 
 ```text
 PR-201
+Amount: ₹1,20,000
+Approver: Purchase Manager
+Status: Pending Approval
+```
+
+After approval:
+
+```text
+PR-201
+Status: Approved
+Approved By: Purchase Manager
+Approved At: 17 November 2026
