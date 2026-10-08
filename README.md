@@ -634,3 +634,15 @@ Supplier: ABC Materials
 Item: Raw Material X
 Quantity: 600 units
 Expected Delivery: 18 November
+Status: Sent to Supplier
+```
+
+### 7. Supplier Shipment
+
+The supplier confirms the order and ships the material.
+
+```text
+PO-301
+Status: Shipped
+Expected Delivery: 18 November
+```
