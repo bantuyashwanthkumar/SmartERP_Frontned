@@ -646,3 +646,15 @@ PO-301
 Status: Shipped
 Expected Delivery: 18 November
 ```
+
+### 8. Goods Receipt
+
+When the material arrives, the warehouse user records a goods receipt.
+
+```text
+Goods Receipt GR-401
+Purchase Order: PO-301
+Item: Raw Material X
+Received Quantity: 600 units
+Warehouse: Main Warehouse
+Status: Received
