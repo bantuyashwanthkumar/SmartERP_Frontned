@@ -658,3 +658,15 @@ Item: Raw Material X
 Received Quantity: 600 units
 Warehouse: Main Warehouse
 Status: Received
+```
+
+Inventory is updated:
+
+```text
+Before receipt:
+Raw Material X = 400 units
+
+After receipt:
+Raw Material X = 1,000 units
+```
+
