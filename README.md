@@ -670,3 +670,15 @@ After receipt:
 Raw Material X = 1,000 units
 ```
 
+### 9. Production Execution
+
+Production can now begin.
+
+```text
+Production Order PO-102
+Status: Released
+Required Materials: Available
+```
+
+During production:
+
