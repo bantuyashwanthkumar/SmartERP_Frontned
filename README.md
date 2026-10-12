@@ -682,3 +682,15 @@ Required Materials: Available
 
 During production:
 
+```text
+Raw Material X issued: 1,000 units
+Raw Material X inventory: 1,000 → 0 units
+Work-in-progress increases
+Production order progresses
+```
+
+After quality checks:
+
+```text
+Finished Product A added: 500 units
+Product A inventory: 100 → 600 units
