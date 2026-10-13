@@ -694,3 +694,15 @@ After quality checks:
 ```text
 Finished Product A added: 500 units
 Product A inventory: 100 → 600 units
+```
+
+### 10. Sales Fulfillment
+
+The sales order can now be fulfilled.
+
+```text
+SO-501
+Status: Ready to Ship
+Product A available: 600 units
+Required: 500 units
+```
