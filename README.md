@@ -706,3 +706,15 @@ Status: Ready to Ship
 Product A available: 600 units
 Required: 500 units
 ```
+
+The warehouse picks, packs, and ships the order.
+
+```text
+Product A inventory: 600 → 100 units
+SO-501 Status: Shipped
+Invoice generated
+```
+
+---
+
+## AI Assistant Workflow
