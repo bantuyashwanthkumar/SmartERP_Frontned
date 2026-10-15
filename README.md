@@ -718,3 +718,15 @@ Invoice generated
 ---
 
 ## AI Assistant Workflow
+
+```text
+User asks: “Which raw materials will be short for Production Order PO-102?”
+        ↓
+Frontend sends request to POST /api/v1/ai/ask
+        ↓
+FastAPI AI service receives question
+        ↓
+AI identifies intent
+        ↓
+AI retrieves ERP data
+        ↓
