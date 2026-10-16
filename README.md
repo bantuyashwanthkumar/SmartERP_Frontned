@@ -730,3 +730,15 @@ AI identifies intent
         ↓
 AI retrieves ERP data
         ↓
+AI analyzes BOM, inventory, purchase orders, and supplier lead time
+        ↓
+AI generates answer
+        ↓
+AI creates recommendation
+        ↓
+User reviews recommendation
+        ↓
+User approves or rejects
+        ↓
+Approved action executes
+        ↓
