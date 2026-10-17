@@ -742,3 +742,15 @@ User approves or rejects
         ↓
 Approved action executes
         ↓
+Audit log is created
+```
+
+### Example AI Interaction
+
+```text
+User:
+Which raw materials will be short for Production Order PO-102?
+
+AI:
+Production Order PO-102 requires 1,000 units of Raw Material X.
+Current available stock is 400 units.
