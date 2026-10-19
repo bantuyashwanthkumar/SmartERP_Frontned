@@ -766,3 +766,15 @@ Create a purchase requisition for 600 units of Raw Material X.
 If the user approves:
 
 ```text
+Purchase Requisition PR-201 created.
+Status: Pending Approval.
+Created By: AI Assistant.
+Approved By: User.
+Audit Log: AI recommendation approved.
+```
+
+---
+
+## Database Design
+
+### Core Tables
