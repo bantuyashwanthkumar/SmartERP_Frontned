@@ -790,3 +790,15 @@ suppliers
 warehouses
 inventory
 inventory_transactions
+
+sales_orders
+sales_order_lines
+
+purchase_requisitions
+purchase_requisition_lines
+purchase_orders
+purchase_order_lines
+goods_receipts
+goods_receipt_lines
+
+bill_of_materials
