@@ -802,3 +802,15 @@ goods_receipts
 goods_receipt_lines
 
 bill_of_materials
+production_orders
+production_order_materials
+work_orders
+quality_checks
+
+invoices
+payments
+
+audit_logs
+ai_conversations
+ai_recommendations
+```
