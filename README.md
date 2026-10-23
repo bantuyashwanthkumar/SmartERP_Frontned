@@ -814,3 +814,15 @@ audit_logs
 ai_conversations
 ai_recommendations
 ```
+
+### Important Relationships
+
+```text
+User ──< SalesOrder
+SalesOrder ──< SalesOrderLine >── Product
+
+Product ──< BillOfMaterial >── RawMaterial
+
+SalesOrder ──< ProductionOrder
+ProductionOrder ──< ProductionOrderMaterial >── RawMaterial
+
