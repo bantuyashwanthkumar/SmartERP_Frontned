@@ -838,3 +838,15 @@ Product / RawMaterial ──< Inventory >── Warehouse
 
 ## Backend API Endpoints
 
+### Authentication
+
+```http
+POST /api/v1/auth/register
+POST /api/v1/auth/login
+POST /api/v1/auth/refresh
+GET  /api/v1/auth/me
+```
+
+### Users and Roles
+
+```http
