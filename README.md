@@ -862,3 +862,15 @@ POST   /api/v1/roles
 
 ### Products and Materials
 
+```http
+GET    /api/v1/products
+POST   /api/v1/products
+GET    /api/v1/products/{id}
+PUT    /api/v1/products/{id}
+DELETE /api/v1/products/{id}
+
+GET    /api/v1/raw-materials
+POST   /api/v1/raw-materials
+GET    /api/v1/raw-materials/{id}
+PUT    /api/v1/raw-materials/{id}
+```
