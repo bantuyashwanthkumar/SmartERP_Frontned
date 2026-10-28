@@ -874,3 +874,15 @@ POST   /api/v1/raw-materials
 GET    /api/v1/raw-materials/{id}
 PUT    /api/v1/raw-materials/{id}
 ```
+
+### Inventory
+
+```http
+GET  /api/v1/inventory
+GET  /api/v1/inventory/{id}
+GET  /api/v1/inventory/low-stock
+GET  /api/v1/inventory/transactions
+POST /api/v1/inventory/adjust
+```
+
+### Sales Orders
