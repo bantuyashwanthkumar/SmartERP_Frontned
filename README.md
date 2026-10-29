@@ -886,3 +886,15 @@ POST /api/v1/inventory/adjust
 ```
 
 ### Sales Orders
+
+```http
+GET  /api/v1/sales-orders
+POST /api/v1/sales-orders
+GET  /api/v1/sales-orders/{id}
+PUT  /api/v1/sales-orders/{id}
+POST /api/v1/sales-orders/{id}/allocate
+POST /api/v1/sales-orders/{id}/ship
+POST /api/v1/sales-orders/{id}/invoice
+```
+
+### Procurement
