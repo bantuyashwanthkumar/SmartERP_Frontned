@@ -898,3 +898,15 @@ POST /api/v1/sales-orders/{id}/invoice
 ```
 
 ### Procurement
+
+```http
+GET  /api/v1/purchase-requisitions
+POST /api/v1/purchase-requisitions
+GET  /api/v1/purchase-requisitions/{id}
+PATCH /api/v1/purchase-requisitions/{id}/approve
+PATCH /api/v1/purchase-requisitions/{id}/reject
+
+GET  /api/v1/purchase-orders
+POST /api/v1/purchase-orders
+GET  /api/v1/purchase-orders/{id}
+PATCH /api/v1/purchase-orders/{id}/send
