@@ -922,3 +922,15 @@ GET  /api/v1/goods-receipts/{id}
 ```
 
 ### Production
+
+```http
+GET  /api/v1/production-orders
+POST /api/v1/production-orders
+GET  /api/v1/production-orders/{id}
+PATCH /api/v1/production-orders/{id}/release
+PATCH /api/v1/production-orders/{id}/issue-materials
+PATCH /api/v1/production-orders/{id}/complete
+
+GET  /api/v1/bills-of-material
+POST /api/v1/bills-of-material
+
