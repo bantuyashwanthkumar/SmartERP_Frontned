@@ -934,3 +934,15 @@ PATCH /api/v1/production-orders/{id}/complete
 GET  /api/v1/bills-of-material
 POST /api/v1/bills-of-material
 
+GET  /api/v1/work-orders
+POST /api/v1/work-orders
+
+GET  /api/v1/quality-checks
+POST /api/v1/quality-checks
+```
+
+### Finance
+
+```http
+GET  /api/v1/invoices
+POST /api/v1/invoices
