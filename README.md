@@ -946,3 +946,15 @@ POST /api/v1/quality-checks
 ```http
 GET  /api/v1/invoices
 POST /api/v1/invoices
+GET  /api/v1/invoices/{id}
+POST /api/v1/invoices/{id}/payment
+```
+
+### Dashboard
+
+```http
+GET /api/v1/dashboard/kpis
+GET /api/v1/dashboard/low-stock
+GET /api/v1/dashboard/delayed-orders
+GET /api/v1/dashboard/pending-approvals
+GET /api/v1/dashboard/supplier-performance
