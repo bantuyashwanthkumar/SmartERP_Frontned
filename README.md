@@ -982,3 +982,15 @@ API Route
 Schema Validation
    ↓
 Service Layer
+   ↓
+Repository Layer
+   ↓
+Database Model
+   ↓
+PostgreSQL
+```
+
+### Example: Procurement Service
+
+```python
+# backend/app/services/procurement_service.py
