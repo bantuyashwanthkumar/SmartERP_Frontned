@@ -1006,3 +1006,15 @@ class ProcurementService:
         procurement_repository: ProcurementRepository,
         inventory_service: InventoryService,
     ):
+        self.procurement_repository = procurement_repository
+        self.inventory_service = inventory_service
+
+    def create_requisition_from_shortage(
+        self,
+        production_order_id: int,
+        material_id: int,
+        required_quantity: float,
+    ):
+        available_quantity = self.inventory_service.get_available_quantity(
+            material_id
+        )
