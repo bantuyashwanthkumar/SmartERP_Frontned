@@ -1018,3 +1018,15 @@ class ProcurementService:
         available_quantity = self.inventory_service.get_available_quantity(
             material_id
         )
+
+        shortage_quantity = required_quantity - available_quantity
+
+        if shortage_quantity <= 0:
+            raise BusinessRuleError("No material shortage found.")
+
+        requisition = PurchaseRequisition(
+            production_order_id=production_order_id,
+            material_id=material_id,
+            quantity=shortage_quantity,
+            status="PENDING_APPROVAL",
+        )
