@@ -1054,3 +1054,15 @@ class ApprovalService:
             )
 
         requisition.status = "APPROVED"
+        requisition.approved_by = approver.id
+        return requisition
+```
+
+---
+
+## Frontend Architecture
+
+The React frontend uses a feature-based structure.
+
+```text
+src/
