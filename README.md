@@ -1138,3 +1138,15 @@ export const approvePurchaseRequisition = async (
 
   return response.data;
 };
+```
+
+### Example React Query Hook
+
+```typescript
+// frontend/src/features/procurement/hooks/usePurchaseRequisitions.ts
+
+import { useQuery } from "@tanstack/react-query";
+import { getPurchaseRequisitions } from "../../../api/procurementApi";
+
+export const usePurchaseRequisitions = () => {
+  return useQuery({
