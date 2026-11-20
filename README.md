@@ -1150,3 +1150,15 @@ import { getPurchaseRequisitions } from "../../../api/procurementApi";
 
 export const usePurchaseRequisitions = () => {
   return useQuery({
+    queryKey: ["purchase-requisitions"],
+    queryFn: getPurchaseRequisitions,
+  });
+};
+```
+
+### Example React Component
+
+```tsx
+// frontend/src/features/procurement/pages/PurchaseRequisitionList.tsx
+
+import { usePurchaseRequisitions } from "../hooks/usePurchaseRequisitions";
