@@ -1174,3 +1174,15 @@ export default function PurchaseRequisitionList() {
   return (
     <div>
       <h1>Purchase Requisitions</h1>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Requisition</th>
+            <th>Material</th>
+            <th>Quantity</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
