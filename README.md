@@ -1198,3 +1198,15 @@ export default function PurchaseRequisitionList() {
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+```
+
+---
+
+## User Roles
+
+```text
+ADMIN
+├── Manage users, roles, permissions, and master data
