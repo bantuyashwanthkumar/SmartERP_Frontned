@@ -1210,3 +1210,15 @@ export default function PurchaseRequisitionList() {
 ```text
 ADMIN
 ├── Manage users, roles, permissions, and master data
+
+SALES_USER
+├── Create sales orders
+├── Check inventory
+├── Ship orders
+└── Generate invoices
+
+PRODUCTION_PLANNER
+├── Create production orders
+├── Check BOM and material availability
+├── Release work orders
+└── Track production progress
