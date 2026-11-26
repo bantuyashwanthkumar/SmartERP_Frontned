@@ -1222,3 +1222,15 @@ PRODUCTION_PLANNER
 ├── Check BOM and material availability
 ├── Release work orders
 └── Track production progress
+
+PURCHASE_MANAGER
+├── Approve or reject purchase requisitions
+└── Monitor procurement performance
+
+BUYER
+├── Create purchase orders
+├── Manage suppliers
+└── Track supplier deliveries
+
+WAREHOUSE_USER
+├── Receive goods
