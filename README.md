@@ -1246,3 +1246,15 @@ FINANCE_USER
 ├── View invoices
 ├── Track payments
 └── Monitor costs and liabilities
+```
+
+---
+
+## Environment Variables
+
+### Backend `.env.example`
+
+```env
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/smarterp
+SECRET_KEY=your-secret-key
+ALGORITHM=HS256
