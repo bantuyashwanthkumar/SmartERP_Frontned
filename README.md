@@ -1258,3 +1258,15 @@ FINANCE_USER
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/smarterp
 SECRET_KEY=your-secret-key
 ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
+REFRESH_TOKEN_EXPIRE_DAYS=7
+CORS_ORIGINS=http://localhost:5173
+OPENAI_API_KEY=your-openai-api-key
+```
+
+### Frontend `.env.example`
+
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
