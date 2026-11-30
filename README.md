@@ -1270,3 +1270,15 @@ OPENAI_API_KEY=your-openai-api-key
 VITE_API_BASE_URL=http://localhost:8000
 ```
 
+---
+
+## Installation
+
+### Prerequisites
+
+Install the following:
+
+- Python 3.11+
+- Node.js 18+
+- PostgreSQL 14+
+- Docker
