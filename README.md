@@ -1294,3 +1294,15 @@ cd smarterp
 
 ---
 
+## Backend Setup
+
+### Create Virtual Environment
+
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate
+```
+
+For Windows:
+
