@@ -1306,3 +1306,15 @@ source venv/bin/activate
 
 For Windows:
 
+```bash
+venv\Scripts\activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Configure Environment
+
