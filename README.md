@@ -1318,3 +1318,16 @@ pip install -r requirements.txt
 
 ### Configure Environment
 
+```bash
+cp .env.example .env
+```
+
+Update the database URL and secret key.
+
+### Run Database Migrations
+
+```bash
+alembic upgrade head
+```
+
+### Seed Demo Data
