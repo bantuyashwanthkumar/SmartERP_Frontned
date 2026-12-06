@@ -1344,3 +1344,16 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 Backend will run at:
 
+```text
+http://localhost:8000
+```
+
+API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+## Frontend Setup
