@@ -1357,3 +1357,16 @@ http://localhost:8000/docs
 ---
 
 ## Frontend Setup
+
+### Install Dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+### Configure Environment
+
+```bash
+cp .env.example .env
+```
