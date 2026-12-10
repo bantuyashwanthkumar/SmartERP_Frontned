@@ -1396,3 +1396,16 @@ docker-compose up --build
 ### Stop Services
 
 ```bash
+docker-compose down
+```
+
+### Rebuild Containers
+
+```bash
+docker-compose up --build -d
+```
+
+---
+
+## Docker Compose Example
+
