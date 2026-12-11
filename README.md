@@ -1409,3 +1409,16 @@ docker-compose up --build -d
 
 ## Docker Compose Example
 
+```yaml
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: smarterp-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: smarterp
+    ports:
+      - "5432:5432"
