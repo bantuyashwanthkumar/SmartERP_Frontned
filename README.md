@@ -1448,3 +1448,16 @@ services:
       - "5173:5173"
     depends_on:
       - backend
+
+volumes:
+  postgres_data:
+```
+
+---
+
+## Testing
+
+### Backend Tests
+
+```bash
+cd backend
