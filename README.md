@@ -1461,3 +1461,16 @@ volumes:
 
 ```bash
 cd backend
+pytest -v
+```
+
+### Frontend Tests
+
+```bash
+cd frontend
+npm run test
+```
+
+### API Testing
+
+Use:
