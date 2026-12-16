@@ -1474,3 +1474,16 @@ npm run test
 ### API Testing
 
 Use:
+
+- Postman
+- Insomnia
+- FastAPI Swagger UI
+- Newman
+- REST Assured
+
+---
+
+## Project Screenshots
+
+Add screenshots here after building the UI:
+
