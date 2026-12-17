@@ -1487,3 +1487,16 @@ Use:
 
 Add screenshots here after building the UI:
 
+```text
+1. Login Page
+2. Dashboard
+3. Inventory Dashboard
+4. Sales Order Creation
+5. Production Order
+6. Purchase Requisition Approval
+7. Purchase Order Details
+8. Goods Receipt
+9. AI Assistant Chat
+10. Audit Log
+```
+
