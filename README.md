@@ -1500,3 +1500,16 @@ Add screenshots here after building the UI:
 10. Audit Log
 ```
 
+---
+
+## Demo Credentials
+
+```text
+Admin:
+Email: admin@smarterp.com
+Password: Admin@123
+
+Production Planner:
+Email: planner@smarterp.com
+Password: Planner@123
+
