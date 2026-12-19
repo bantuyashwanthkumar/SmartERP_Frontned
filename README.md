@@ -1513,3 +1513,16 @@ Production Planner:
 Email: planner@smarterp.com
 Password: Planner@123
 
+Purchase Manager:
+Email: manager@smarterp.com
+Password: Manager@123
+
+Warehouse User:
+Email: warehouse@smarterp.com
+Password: Warehouse@123
+```
+
+Do not expose real credentials in a public repository.
+
+---
+
