@@ -1552,3 +1552,16 @@ By building SmartERP, you demonstrate:
 - Full-stack application development.
 - REST API design.
 - PostgreSQL database modeling.
+- Authentication and authorization.
+- Role-based access control.
+- ERP business-process understanding.
+- Inventory and procurement workflows.
+- Production and warehouse workflows.
+- Approval workflows.
+- Audit logging.
+- AI integration with human-in-the-loop controls.
+- React and TypeScript frontend development.
+- Docker and cloud deployment.
+- Testing and documentation.
+
+---
