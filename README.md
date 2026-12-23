@@ -1565,3 +1565,16 @@ By building SmartERP, you demonstrate:
 - Testing and documentation.
 
 ---
+
+## Resume Project Description
+
+```text
+SmartERP: AI-Assisted Manufacturing ERP
+Built a full-stack manufacturing ERP prototype using FastAPI, React TypeScript, 
+and PostgreSQL. Implemented inventory, procurement, production, warehouse, sales, 
+approval, and reporting workflows. Designed REST APIs for sales orders, purchase 
+requisitions, purchase orders, goods receipts, bills of materials, and production 
+orders. Added role-based access control, audit logging, and an AI assistant that 
+recommends ERP actions with mandatory human approval before execution. 
+Containerized the application with Docker and automated build and deployment 
+using GitHub Actions.
