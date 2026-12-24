@@ -1578,3 +1578,16 @@ orders. Added role-based access control, audit logging, and an AI assistant that
 recommends ERP actions with mandatory human approval before execution. 
 Containerized the application with Docker and automated build and deployment 
 using GitHub Actions.
+```
+
+---
+
+## GitHub Repository Description
+
+```text
+SmartERP is an AI-assisted manufacturing ERP built with FastAPI, React TypeScript, 
+and PostgreSQL. It connects inventory, procurement, production, warehouse, approvals, 
+finance, and AI-assisted decision support in one end-to-end business workflow.
+```
+
+---
