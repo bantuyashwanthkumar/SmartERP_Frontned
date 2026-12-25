@@ -1,3 +1,4 @@
+import { USE_DEMO_DATA } from '../api/axiosClient';
 import { ROLE_DEFINITIONS } from '../constants/roles';
 import { useAuth } from './useAuth';
 import type { RoleName } from '../types';
@@ -21,7 +22,12 @@ export function usePermissions() {
     role: user?.role ?? null,
     hasRole,
     hasPermission,
-    canApproveRequisitions: hasRole('PURCHASE_MANAGER', 'ADMIN'),
+    // The backend enforces separation of duties: admins cannot approve requisitions
+    canApproveRequisitions: USE_DEMO_DATA
+      ? hasRole('PURCHASE_MANAGER', 'ADMIN')
+      : user?.role === 'PURCHASE_MANAGER',
+    canSendPurchaseOrders: hasRole('BUYER', 'ADMIN'),
+    canInvoiceSales: hasRole('SALES_USER', 'FINANCE_USER', 'ADMIN'),
     canManageProduction: hasRole('PRODUCTION_PLANNER', 'ADMIN'),
     canManageSales: hasRole('SALES_USER', 'WAREHOUSE_USER', 'ADMIN'),
     canManageWarehouse: hasRole('WAREHOUSE_USER', 'ADMIN'),

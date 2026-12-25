@@ -20,7 +20,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(async (credentials: LoginCredentials) => {
     const res = await authApi.login(credentials);
     localStorage.setItem('access_token', res.access_token);
-    localStorage.setItem('refresh_token', res.refresh_token);
+    if (res.refresh_token) localStorage.setItem('refresh_token', res.refresh_token);
     localStorage.setItem('smarterp_user', JSON.stringify(res.user));
     setUser(res.user);
   }, []);

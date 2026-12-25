@@ -16,14 +16,14 @@ type ProcTab = 'requisitions' | 'orders' | 'suppliers';
 
 export default function ProcurementPage() {
   const { user } = useAuth();
-  const { canApproveRequisitions, canManageProcurement } = usePermissions();
+  const { canApproveRequisitions, canManageProcurement, canSendPurchaseOrders } = usePermissions();
   const { notify } = useToast();
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<ProcTab>('requisitions');
   const [newPrOpen, setNewPrOpen] = useState(false);
-  const [materialId, setMaterialId] = useState(101);
+  const [selectedMaterialId, setMaterialId] = useState<number | null>(null);
   const [prQuantity, setPrQuantity] = useState(600);
-  const [prReason, setPrReason] = useState('Replenish Raw Material X for production');
+  const [prReason, setPrReason] = useState('Replenish stock for production');
 
   const { data: requisitions = [] } = useQuery({
     queryKey: ['purchase-requisitions'],
@@ -44,10 +44,12 @@ export default function ProcurementPage() {
     queryKey: ['raw-materials'],
     queryFn: inventoryApi.getRawMaterials,
   });
+  const materialId = selectedMaterialId ?? rawMaterials[0]?.id;
 
   const createPrMutation = useMutation({
     mutationFn: () => {
       if (!user) throw new Error('Not signed in');
+      if (materialId === undefined) throw new Error('Select a raw material');
       return procurementApi.createRequisition(materialId, prQuantity, prReason, undefined, user);
     },
     onSuccess: (pr) => {
@@ -92,7 +94,20 @@ export default function ProcurementPage() {
       queryClient.invalidateQueries({ queryKey: ['purchase-requisitions'] });
       queryClient.invalidateQueries({ queryKey: ['purchase-orders'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-kpis'] });
-      notify(`Converted to ${po.po_number} and sent to ${po.supplier_name}`);
+      notify(
+        po.status === 'DRAFT'
+          ? `Created draft ${po.po_number} — a buyer needs to send it to ${po.supplier_name}`
+          : `Converted to ${po.po_number} and sent to ${po.supplier_name}`
+      );
+    },
+    onError: (err: Error) => notify(err.message, 'error'),
+  });
+
+  const sendPoMutation = useMutation({
+    mutationFn: (poId: number) => procurementApi.sendPurchaseOrder(poId),
+    onSuccess: (po) => {
+      queryClient.invalidateQueries({ queryKey: ['purchase-orders'] });
+      notify(`Sent ${po.po_number} to ${po.supplier_name}`);
     },
     onError: (err: Error) => notify(err.message, 'error'),
   });
@@ -252,6 +267,16 @@ export default function ProcurementPage() {
                       <div className="flex items-center gap-1.5">
                         <Badge status={po.status} />
                         {po.is_delayed && <Badge status="DELAYED" label="Late" />}
+                        {po.status === 'DRAFT' && canSendPurchaseOrders && (
+                          <button
+                            type="button"
+                            disabled={sendPoMutation.isPending}
+                            onClick={() => sendPoMutation.mutate(po.id)}
+                            className="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
+                          >
+                            Send
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -272,10 +297,12 @@ export default function ProcurementPage() {
                   <h3 className="mt-1 text-base font-bold text-slate-900">{sup.name}</h3>
                   <p className="text-xs text-slate-500">{sup.contact_person}</p>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">
-                  <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                  {sup.rating}
-                </span>
+                {sup.rating !== undefined && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">
+                    <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                    {sup.rating}
+                  </span>
+                )}
               </div>
               <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-xs">
                 <div>
@@ -287,9 +314,11 @@ export default function ProcurementPage() {
                   <p className="font-bold text-emerald-700">{sup.on_time_delivery_pct}%</p>
                 </div>
               </div>
-              <p className="mt-3 text-xs text-slate-500">
-                Supplies: {sup.supplied_materials.join(', ')}
-              </p>
+              {sup.supplied_materials.length > 0 && (
+                <p className="mt-3 text-xs text-slate-500">
+                  Supplies: {sup.supplied_materials.join(', ')}
+                </p>
+              )}
             </div>
           ))}
         </div>

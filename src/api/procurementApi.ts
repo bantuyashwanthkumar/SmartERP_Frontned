@@ -1,5 +1,16 @@
-import axiosClient, { USE_DEMO_DATA } from './axiosClient';
+import axiosClient, { fetchList, USE_DEMO_DATA } from './axiosClient';
 import { demoStore } from '../services/demoStore';
+import {
+  toGoodsReceipt,
+  toPurchaseOrder,
+  toRequisition,
+  toSupplier,
+  type ApiGoodsReceipt,
+  type ApiPurchaseOrder,
+  type ApiRequisition,
+  type ApiSupplier,
+} from './backendMappers';
+import { inventoryApi } from './inventoryApi';
 import type {
   GoodsReceipt,
   PurchaseOrder,
@@ -11,8 +22,11 @@ import type {
 export const procurementApi = {
   async getRequisitions(): Promise<PurchaseRequisition[]> {
     if (USE_DEMO_DATA) return [...demoStore.getState().purchaseRequisitions];
-    const { data } = await axiosClient.get<PurchaseRequisition[]>('/api/v1/purchase-requisitions');
-    return data;
+    const [rows, materials] = await Promise.all([
+      fetchList<ApiRequisition>('purchase-requisitions'),
+      inventoryApi.getRawMaterials(),
+    ]);
+    return rows.map((row) => toRequisition(row, materials));
   },
 
   async createRequisition(
@@ -31,13 +45,13 @@ export const procurementApi = {
         actor
       );
     }
-    const { data } = await axiosClient.post<PurchaseRequisition>('/api/v1/purchase-requisitions', {
+    const { data } = await axiosClient.post<ApiRequisition>('/api/v1/purchase-requisitions/', {
       material_id: materialId,
       quantity,
       reason,
       production_order_number: productionOrderNumber,
     });
-    return data;
+    return toRequisition(data, await inventoryApi.getRawMaterials());
   },
 
   async reviewRequisition(
@@ -48,46 +62,73 @@ export const procurementApi = {
   ): Promise<PurchaseRequisition> {
     if (USE_DEMO_DATA) return demoStore.reviewRequisition(reqId, decision, comment, actor);
     const action = decision === 'APPROVED' ? 'approve' : 'reject';
-    const { data } = await axiosClient.patch<PurchaseRequisition>(
+    const { data } = await axiosClient.patch<ApiRequisition>(
       `/api/v1/purchase-requisitions/${reqId}/${action}`,
-      { comment }
+      { approver_comments: comment }
     );
-    return data;
+    return toRequisition(data, await inventoryApi.getRawMaterials());
   },
 
   async getPurchaseOrders(): Promise<PurchaseOrder[]> {
     if (USE_DEMO_DATA) return [...demoStore.getState().purchaseOrders];
-    const { data } = await axiosClient.get<PurchaseOrder[]>('/api/v1/purchase-orders');
-    return data;
+    const [rows, materials] = await Promise.all([
+      fetchList<ApiPurchaseOrder>('purchase-orders'),
+      inventoryApi.getRawMaterials(),
+    ]);
+    return rows.map((row) => toPurchaseOrder(row, materials));
   },
 
   async convertToPo(reqId: number, supplierId: number, actor: User): Promise<PurchaseOrder> {
     if (USE_DEMO_DATA) return demoStore.convertRequisitionToPo(reqId, supplierId, actor);
-    const { data } = await axiosClient.post<PurchaseOrder>('/api/v1/purchase-orders', {
+    const { data } = await axiosClient.post<ApiPurchaseOrder>('/api/v1/purchase-orders/', {
       requisition_id: reqId,
       supplier_id: supplierId,
     });
-    return data;
+    // The API lets purchase managers create orders, but only buyers and admins send them
+    if (actor.role === 'BUYER' || actor.role === 'ADMIN') {
+      return procurementApi.sendPurchaseOrder(data.id);
+    }
+    return toPurchaseOrder(data, await inventoryApi.getRawMaterials());
+  },
+
+  async sendPurchaseOrder(poId: number): Promise<PurchaseOrder> {
+    const { data } = await axiosClient.patch<ApiPurchaseOrder>(
+      `/api/v1/purchase-orders/${poId}/send`
+    );
+    return toPurchaseOrder(data, await inventoryApi.getRawMaterials());
   },
 
   async getSuppliers(): Promise<Supplier[]> {
     if (USE_DEMO_DATA) return [...demoStore.getState().suppliers];
-    const { data } = await axiosClient.get<Supplier[]>('/api/v1/suppliers');
-    return data;
+    return (await fetchList<ApiSupplier>('suppliers', 'oldest')).map(toSupplier);
   },
 
   async getGoodsReceipts(): Promise<GoodsReceipt[]> {
     if (USE_DEMO_DATA) return [...demoStore.getState().goodsReceipts];
-    const { data } = await axiosClient.get<GoodsReceipt[]>('/api/v1/goods-receipts');
-    return data;
+    const [rows, orders, warehouses] = await Promise.all([
+      fetchList<ApiGoodsReceipt>('goods-receipts'),
+      procurementApi.getPurchaseOrders(),
+      inventoryApi.getWarehouses(),
+    ]);
+    return rows
+      .filter((row) => row.status === 'RECEIVED')
+      .map((row) => toGoodsReceipt(row, orders, warehouses));
   },
 
   async receiveGoods(poId: number, warehouseId: number, actor: User): Promise<GoodsReceipt> {
     if (USE_DEMO_DATA) return demoStore.receiveGoodsForPo(poId, warehouseId, actor);
-    const { data } = await axiosClient.post<GoodsReceipt>('/api/v1/goods-receipts', {
+    const { data } = await axiosClient.post<ApiGoodsReceipt>('/api/v1/goods-receipts/', {
       purchase_order_id: poId,
       warehouse_id: warehouseId,
     });
-    return data;
+    // Creating the receipt drafts it; receiving it posts the stock and supplier invoice
+    const { data: received } = await axiosClient.post<ApiGoodsReceipt>(
+      `/api/v1/goods-receipts/${data.id}/receive`
+    );
+    const [orders, warehouses] = await Promise.all([
+      procurementApi.getPurchaseOrders(),
+      inventoryApi.getWarehouses(),
+    ]);
+    return toGoodsReceipt(received, orders, warehouses);
   },
 };

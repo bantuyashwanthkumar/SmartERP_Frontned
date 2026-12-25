@@ -1,5 +1,17 @@
-import axiosClient, { USE_DEMO_DATA } from './axiosClient';
+import axiosClient, { fetchList, USE_DEMO_DATA } from './axiosClient';
 import { demoStore } from '../services/demoStore';
+import {
+  toInventoryItems,
+  toProduct,
+  toRawMaterial,
+  toTransactions,
+  toWarehouse,
+  type ApiInventory,
+  type ApiProduct,
+  type ApiRawMaterial,
+  type ApiTransaction,
+  type ApiWarehouse,
+} from './backendMappers';
 import type {
   InventoryItem,
   InventoryTransaction,
@@ -12,32 +24,40 @@ import type {
 export const inventoryApi = {
   async getInventory(): Promise<InventoryItem[]> {
     if (USE_DEMO_DATA) return [...demoStore.getState().inventory];
-    const { data } = await axiosClient.get<InventoryItem[]>('/api/v1/inventory');
-    return data;
+    const [rows, products, materials, warehouses] = await Promise.all([
+      fetchList<ApiInventory>('inventory', 'oldest'),
+      inventoryApi.getProducts(),
+      inventoryApi.getRawMaterials(),
+      inventoryApi.getWarehouses(),
+    ]);
+    return toInventoryItems(rows, products, materials, warehouses);
   },
 
   async getTransactions(): Promise<InventoryTransaction[]> {
     if (USE_DEMO_DATA) return [...demoStore.getState().inventoryTransactions];
-    const { data } = await axiosClient.get<InventoryTransaction[]>('/api/v1/inventory/transactions');
-    return data;
+    const [{ data }, inventory] = await Promise.all([
+      axiosClient.get<ApiTransaction[]>('/api/v1/inventory/transactions', {
+        params: { limit: 1000 },
+      }),
+      inventoryApi.getInventory(),
+    ]);
+    return toTransactions(data, inventory);
   },
 
   async getProducts(): Promise<Product[]> {
     if (USE_DEMO_DATA) return [...demoStore.getState().products];
-    const { data } = await axiosClient.get<Product[]>('/api/v1/products');
-    return data;
+    return (await fetchList<ApiProduct>('products', 'oldest')).map(toProduct);
   },
 
   async getRawMaterials(): Promise<RawMaterial[]> {
     if (USE_DEMO_DATA) return [...demoStore.getState().rawMaterials];
-    const { data } = await axiosClient.get<RawMaterial[]>('/api/v1/raw-materials');
-    return data;
+    return (await fetchList<ApiRawMaterial>('raw-materials', 'oldest')).map(toRawMaterial);
   },
 
   async getWarehouses(): Promise<Warehouse[]> {
     if (USE_DEMO_DATA) return [...demoStore.getState().warehouses];
-    const { data } = await axiosClient.get<Warehouse[]>('/api/v1/warehouses');
-    return data;
+    // The first warehouse is the default receiving location
+    return (await fetchList<ApiWarehouse>('warehouses', 'oldest')).map(toWarehouse);
   },
 
   async adjustStock(
@@ -47,11 +67,15 @@ export const inventoryApi = {
     actor: User
   ): Promise<InventoryItem> {
     if (USE_DEMO_DATA) return demoStore.adjustInventory(inventoryId, delta, reason, actor);
-    const { data } = await axiosClient.post<InventoryItem>('/api/v1/inventory/adjust', {
+    await axiosClient.post('/api/v1/inventory/adjust', {
       inventory_id: inventoryId,
-      delta,
-      reason,
+      adjustment_type: delta >= 0 ? 'IN' : 'OUT',
+      quantity: Math.abs(delta),
+      reference_type: 'manual_adjustment',
+      notes: reason,
     });
-    return data;
+    const item = (await inventoryApi.getInventory()).find((i) => i.id === inventoryId);
+    if (!item) throw new Error('Inventory record not found.');
+    return item;
   },
 };

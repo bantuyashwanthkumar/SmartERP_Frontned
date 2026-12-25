@@ -6,6 +6,7 @@ export type RequisitionStatus =
 
 export type PurchaseOrderStatus =
   | 'DRAFT'
+  | 'CANCELLED'
   | 'SENT_TO_SUPPLIER'
   | 'CONFIRMED'
   | 'SHIPPED'
@@ -20,7 +21,7 @@ export interface Supplier {
   phone: string;
   lead_time_days: number;
   on_time_delivery_pct: number;
-  rating: number;
+  rating?: number;
   supplied_materials: string[];
 }
 

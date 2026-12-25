@@ -29,9 +29,9 @@ export interface RawMaterial {
   unit_cost: number;
   safety_stock: number;
   reorder_point: number;
-  preferred_supplier_id: number;
-  preferred_supplier_name: string;
-  lead_time_days: number;
+  preferred_supplier_id?: number;
+  preferred_supplier_name?: string;
+  lead_time_days?: number;
 }
 
 export interface Warehouse {
@@ -39,7 +39,7 @@ export interface Warehouse {
   code: string;
   name: string;
   location: string;
-  capacity_utilization: number;
+  capacity_utilization?: number;
   manager_name: string;
 }
 
@@ -72,8 +72,8 @@ export interface InventoryTransaction {
   warehouse_name: string;
   transaction_type: TransactionType;
   quantity_change: number;
-  balance_after: number;
-  performed_by: string;
+  balance_after?: number;
+  performed_by?: string;
   notes: string;
   created_at: string;
 }

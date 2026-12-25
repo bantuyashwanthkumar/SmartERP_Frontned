@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { CheckCircle2, Factory, PackageCheck, Plus, Truck } from 'lucide-react';
+import { USE_DEMO_DATA } from '../../../api/axiosClient';
 import { inventoryApi } from '../../../api/inventoryApi';
 import { productionApi } from '../../../api/productionApi';
 import { salesApi } from '../../../api/salesApi';
@@ -11,6 +12,7 @@ import { PageHeader } from '../../../components/layout/PageHeader';
 import { Badge } from '../../../components/ui/Badge';
 import { Modal } from '../../../components/ui/Modal';
 import { useAuth } from '../../../hooks/useAuth';
+import { usePermissions } from '../../../hooks/usePermissions';
 import { useToast } from '../../../hooks/useToast';
 import { formatCurrency, formatDate, formatNumber } from '../../../utils/formatters';
 
@@ -30,6 +32,7 @@ const DEFAULT_DUE_DATE = new Date(Date.now() + 7 * 86400000).toISOString().slice
 
 export default function SalesOrdersPage() {
   const { user } = useAuth();
+  const { canInvoiceSales } = usePermissions();
   const { notify } = useToast();
   const queryClient = useQueryClient();
   const [modalOpen, setModalOpen] = useState(false);
@@ -54,6 +57,7 @@ export default function SalesOrdersPage() {
     handleSubmit,
     control,
     reset,
+    setValue,
     formState: { errors },
   } = useForm<CreateOrderInput, unknown, CreateOrderValues>({
     resolver: zodResolver(createOrderSchema),
@@ -67,14 +71,29 @@ export default function SalesOrdersPage() {
     },
   });
 
+  // Product ids come from the database, so select the first one once loaded
+  const firstProductId = products[0]?.id;
+  useEffect(() => {
+    if (firstProductId !== undefined && modalOpen) setValue('product_id', firstProductId);
+  }, [firstProductId, modalOpen, setValue]);
+
   const watchedProductId = useWatch({ control, name: 'product_id' });
   const watchedQuantity = useWatch({ control, name: 'quantity' });
   const selectedProductId = Number(watchedProductId || 1);
   const selectedQty = Number(watchedQuantity || 0);
-  const selectedInv = inventory.find(
-    (i) => i.item_id === selectedProductId && i.item_type === 'PRODUCT'
-  );
-  const availableStock = selectedInv?.available_quantity ?? 0;
+  const getAvailableStock = (productId: number) =>
+    inventory
+      .filter((i) => i.item_id === productId && i.item_type === 'PRODUCT')
+      .reduce((sum, i) => sum + i.available_quantity, 0);
+  const availableStock = getAvailableStock(selectedProductId);
+  // Demo orders already count available stock as allocated; backend orders do not
+  const getShortage = (line: { product_id: number; quantity: number; allocated_quantity: number }) =>
+    Math.max(
+      0,
+      line.quantity -
+        line.allocated_quantity -
+        (USE_DEMO_DATA ? 0 : getAvailableStock(line.product_id))
+    );
 
   const createMutation = useMutation({
     mutationFn: (values: CreateOrderValues) => {
@@ -150,7 +169,25 @@ export default function SalesOrdersPage() {
       queryClient.invalidateQueries({ queryKey: ['inventory'] });
       queryClient.invalidateQueries({ queryKey: ['invoices'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-kpis'] });
-      notify(`${order.order_number} shipped & customer invoice generated`);
+      notify(
+        order.status === 'INVOICED'
+          ? `${order.order_number} shipped & customer invoice generated`
+          : `${order.order_number} shipped — awaiting invoice`
+      );
+    },
+    onError: (err: Error) => {
+      // Shipping may have succeeded even if invoicing failed
+      queryClient.invalidateQueries({ queryKey: ['sales-orders'] });
+      notify(err.message, 'error');
+    },
+  });
+
+  const invoiceMutation = useMutation({
+    mutationFn: (orderId: number) => salesApi.generateInvoice(orderId),
+    onSuccess: (order) => {
+      queryClient.invalidateQueries({ queryKey: ['sales-orders'] });
+      queryClient.invalidateQueries({ queryKey: ['invoices'] });
+      notify(`Invoice generated for ${order.order_number}`);
     },
     onError: (err: Error) => notify(err.message, 'error'),
   });
@@ -261,21 +298,20 @@ export default function SalesOrdersPage() {
                       <PackageCheck className="h-3.5 w-3.5 text-indigo-600" />
                       Check & Allocate Stock
                     </button>
-                    {order.lines[0] && order.lines[0].quantity > order.lines[0].allocated_quantity && (
+                    {order.lines[0] && getShortage(order.lines[0]) > 0 && (
                       <button
                         type="button"
                         onClick={() =>
                           triggerProdMutation.mutate({
                             productId: order.lines[0].product_id,
-                            shortage: order.lines[0].quantity - order.lines[0].allocated_quantity,
+                            shortage: getShortage(order.lines[0]),
                             orderNumber: order.order_number,
                           })
                         }
                         className="inline-flex items-center gap-1.5 rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-800 ring-1 ring-amber-200 hover:bg-amber-100"
                       >
                         <Factory className="h-3.5 w-3.5" />
-                        Plan Production ({order.lines[0].quantity - order.lines[0].allocated_quantity}{' '}
-                        units)
+                        Plan Production ({getShortage(order.lines[0])} units)
                       </button>
                     )}
                   </>
@@ -289,6 +325,17 @@ export default function SalesOrdersPage() {
                   >
                     <Truck className="h-3.5 w-3.5" />
                     Ship & Generate Invoice
+                  </button>
+                )}
+
+                {!USE_DEMO_DATA && order.status === 'SHIPPED' && canInvoiceSales && (
+                  <button
+                    type="button"
+                    disabled={invoiceMutation.isPending}
+                    onClick={() => invoiceMutation.mutate(order.id)}
+                    className="rounded-xl bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                  >
+                    Generate Invoice
                   </button>
                 )}
 

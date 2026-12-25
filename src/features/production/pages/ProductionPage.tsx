@@ -22,7 +22,7 @@ export default function ProductionPage() {
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<ProdTab>('orders');
   const [createOpen, setCreateOpen] = useState(false);
-  const [productId, setProductId] = useState(1);
+  const [selectedProductId, setProductId] = useState<number | null>(null);
   const [quantity, setQuantity] = useState(100);
   const [salesRef, setSalesRef] = useState('');
 
@@ -50,10 +50,12 @@ export default function ProductionPage() {
     queryKey: ['products'],
     queryFn: inventoryApi.getProducts,
   });
+  const productId = selectedProductId ?? products[0]?.id;
 
   const createMutation = useMutation({
     mutationFn: () => {
       if (!user) throw new Error('Not signed in');
+      if (productId === undefined) throw new Error('Select a product');
       return productionApi.createProductionOrder(productId, quantity, salesRef || undefined, user);
     },
     onSuccess: (po) => {
@@ -73,6 +75,7 @@ export default function ProductionPage() {
     onSuccess: (po) => {
       queryClient.invalidateQueries({ queryKey: ['production-orders'] });
       queryClient.invalidateQueries({ queryKey: ['quality-checks'] });
+      queryClient.invalidateQueries({ queryKey: ['work-orders'] });
       queryClient.invalidateQueries({ queryKey: ['inventory'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-kpis'] });
       notify(`${po.order_number} released, materials issued, and queued for QA`);
@@ -114,6 +117,7 @@ export default function ProductionPage() {
     },
     onSuccess: (qc) => {
       queryClient.invalidateQueries({ queryKey: ['quality-checks'] });
+      queryClient.invalidateQueries({ queryKey: ['work-orders'] });
       queryClient.invalidateQueries({ queryKey: ['production-orders'] });
       queryClient.invalidateQueries({ queryKey: ['inventory'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-kpis'] });
@@ -300,8 +304,8 @@ export default function ProductionPage() {
                     <td className="px-4 py-3 text-right font-semibold">
                       {b.quantity_per_unit} {b.uom}
                     </td>
-                    <td className="px-4 py-3 text-right text-slate-600">{b.machine_hours_per_100}h</td>
-                    <td className="px-4 py-3 text-right text-slate-600">{b.labor_hours_per_100}h</td>
+                    <td className="px-4 py-3 text-right text-slate-600">{b.machine_hours_per_100 === undefined ? '—' : `${b.machine_hours_per_100}h`}</td>
+                    <td className="px-4 py-3 text-right text-slate-600">{b.labor_hours_per_100 === undefined ? '—' : `${b.labor_hours_per_100}h`}</td>
                   </tr>
                 ))}
               </tbody>
@@ -323,12 +327,14 @@ export default function ProductionPage() {
               <h3 className="mt-2 font-semibold text-slate-900">{wo.product_name}</h3>
               <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-600">
                 <Wrench className="h-3.5 w-3.5 text-slate-400" />
-                {wo.work_center} · {wo.assigned_team}
+                {[wo.work_center, wo.assigned_team].filter(Boolean).join(' · ')}
               </p>
-              <p className="mt-3 text-xs text-slate-500">
-                Estimated: <strong>{wo.estimated_hours}h</strong> · Actual:{' '}
-                <strong>{wo.actual_hours}h</strong>
-              </p>
+              {wo.estimated_hours !== undefined && (
+                <p className="mt-3 text-xs text-slate-500">
+                  Estimated: <strong>{wo.estimated_hours}h</strong> · Actual:{' '}
+                  <strong>{wo.actual_hours}h</strong>
+                </p>
+              )}
             </div>
           ))}
         </div>

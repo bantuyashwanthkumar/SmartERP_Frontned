@@ -1,5 +1,6 @@
 import axiosClient, { USE_DEMO_DATA } from './axiosClient';
 import { demoStore } from '../services/demoStore';
+import { toUser, type ApiUser } from './backendMappers';
 import type { AuthResponse, LoginCredentials, User } from '../types';
 
 export const authApi = {
@@ -13,8 +14,16 @@ export const authApi = {
         user,
       };
     }
-    const { data } = await axiosClient.post<AuthResponse>('/api/v1/auth/login', credentials);
-    return data;
+    const { data: token } = await axiosClient.post<{ access_token: string }>(
+      '/api/v1/auth/login',
+      credentials
+    );
+    localStorage.setItem('access_token', token.access_token);
+    return {
+      access_token: token.access_token,
+      token_type: 'bearer',
+      user: await authApi.me(),
+    };
   },
 
   async me(): Promise<User> {
@@ -23,7 +32,7 @@ export const authApi = {
       if (raw) return JSON.parse(raw) as User;
       throw new Error('Not authenticated');
     }
-    const { data } = await axiosClient.get<User>('/api/v1/auth/me');
-    return data;
+    const { data } = await axiosClient.get<ApiUser>('/api/v1/auth/me');
+    return toUser(data);
   },
 };

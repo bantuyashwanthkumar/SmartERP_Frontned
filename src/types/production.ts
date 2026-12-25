@@ -1,5 +1,7 @@
 export type ProductionStatus =
   | 'PLANNED'
+  | 'DELAYED'
+  | 'CANCELLED'
   | 'WAITING_MATERIALS'
   | 'RELEASED'
   | 'IN_PROGRESS'
@@ -19,8 +21,8 @@ export interface BillOfMaterialItem {
   material_name: string;
   quantity_per_unit: number;
   uom: string;
-  machine_hours_per_100: number;
-  labor_hours_per_100: number;
+  machine_hours_per_100?: number;
+  labor_hours_per_100?: number;
 }
 
 export interface ProductionOrderMaterial {
@@ -58,9 +60,9 @@ export interface WorkOrder {
   production_order_number: string;
   product_name: string;
   work_center: string;
-  assigned_team: string;
-  estimated_hours: number;
-  actual_hours: number;
+  assigned_team?: string;
+  estimated_hours?: number;
+  actual_hours?: number;
   status: WorkOrderStatus;
 }
 

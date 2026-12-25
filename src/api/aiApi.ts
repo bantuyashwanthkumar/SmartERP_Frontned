@@ -1,18 +1,22 @@
 import axiosClient, { USE_DEMO_DATA } from './axiosClient';
 import { demoStore } from '../services/demoStore';
+import { toAiMessages, type ApiConversation, type ApiRecommendation } from './backendMappers';
 import type { AiMessage, User } from '../types';
 
 export const aiApi = {
   async getMessages(): Promise<AiMessage[]> {
     if (USE_DEMO_DATA) return [...demoStore.getState().aiMessages];
-    const { data } = await axiosClient.get<AiMessage[]>('/api/v1/ai/conversations');
-    return data;
+    const [conversations, recommendations] = await Promise.all([
+      axiosClient.get<ApiConversation[]>('/api/v1/ai/conversations'),
+      axiosClient.get<ApiRecommendation[]>('/api/v1/ai/recommendations'),
+    ]);
+    return toAiMessages(conversations.data, recommendations.data);
   },
 
   async ask(question: string): Promise<AiMessage[]> {
     if (USE_DEMO_DATA) return demoStore.askAiAssistant(question);
-    const { data } = await axiosClient.post<AiMessage[]>('/api/v1/ai/ask', { question });
-    return data;
+    await axiosClient.post('/api/v1/ai/ask', { question });
+    return aiApi.getMessages();
   },
 
   async reviewRecommendation(
@@ -22,9 +26,7 @@ export const aiApi = {
   ): Promise<AiMessage[]> {
     if (USE_DEMO_DATA) return demoStore.reviewAiRecommendation(messageId, decision, actor);
     const action = decision === 'APPROVED' ? 'approve' : 'reject';
-    const { data } = await axiosClient.post<AiMessage[]>(
-      `/api/v1/ai/recommendations/${messageId}/${action}`
-    );
-    return data;
+    await axiosClient.post(`/api/v1/ai/recommendations/${messageId}/${action}`);
+    return aiApi.getMessages();
   },
 };

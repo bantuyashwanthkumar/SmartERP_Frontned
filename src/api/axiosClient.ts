@@ -33,8 +33,29 @@ axiosClient.interceptors.response.use(
         window.location.href = '/login';
       }
     }
+    // Surface FastAPI's explanation instead of "Request failed with status code 400"
+    const detail = error.response?.data?.detail;
+    if (typeof detail === 'string') {
+      error.message = detail;
+    } else if (Array.isArray(detail) && detail[0]?.msg) {
+      error.message = `${detail[0].loc?.at(-1) ?? 'Request'}: ${detail[0].msg}`;
+    } else if (!error.response) {
+      error.message = `Cannot reach the SmartERP API at ${API_BASE_URL}`;
+    }
     return Promise.reject(error);
   }
 );
+
+/**
+ * Loads a list endpoint in a fixed order, since the endpoints do not agree on one.
+ * The trailing slash avoids a FastAPI redirect.
+ */
+export async function fetchList<T extends { id: number }>(
+  path: string,
+  order: 'newest' | 'oldest' = 'newest'
+): Promise<T[]> {
+  const { data } = await axiosClient.get<T[]>(`/api/v1/${path}/`, { params: { limit: 1000 } });
+  return data.sort((a, b) => (order === 'newest' ? b.id - a.id : a.id - b.id));
+}
 
 export default axiosClient;

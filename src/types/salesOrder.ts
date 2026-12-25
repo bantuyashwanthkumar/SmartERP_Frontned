@@ -1,5 +1,7 @@
 export type SalesOrderStatus =
   | 'CREATED'
+  | 'CONFIRMED'
+  | 'CANCELLED'
   | 'ALLOCATED'
   | 'PRODUCTION_REQUIRED'
   | 'READY_TO_SHIP'

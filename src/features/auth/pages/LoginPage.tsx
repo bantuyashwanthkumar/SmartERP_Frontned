@@ -4,9 +4,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate } from 'react-router-dom';
 import { z } from 'zod';
 import { ArrowRight, Bot, Factory, Lock, Mail, PackageCheck, ShieldCheck } from 'lucide-react';
+import { USE_DEMO_DATA } from '../../../api/axiosClient';
 import { DEMO_CREDENTIALS, ROLE_DEFINITIONS } from '../../../constants/roles';
 import { useAuth } from '../../../hooks/useAuth';
 import { useToast } from '../../../hooks/useToast';
+
+// Seeded accounts have well-known passwords, so production builds never offer them
+const SHOW_DEMO_ACCOUNTS = USE_DEMO_DATA || import.meta.env.DEV;
 
 const loginSchema = z.object({
   email: z.string().email('Enter a valid work email'),
@@ -29,8 +33,8 @@ export default function LoginPage() {
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: 'admin@smarterp.com',
-      password: 'Admin@123',
+      email: SHOW_DEMO_ACCOUNTS ? 'admin@smarterp.com' : '',
+      password: SHOW_DEMO_ACCOUNTS ? 'Admin@123' : '',
     },
   });
 
@@ -123,7 +127,9 @@ export default function LoginPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
             <h2 className="text-xl font-bold text-slate-900">Sign in to SmartERP</h2>
             <p className="mt-1 text-sm text-slate-500">
-              Use your ERP credentials or click any demo role below to explore.
+              {SHOW_DEMO_ACCOUNTS
+                ? 'Use your ERP credentials or click any demo role below to explore.'
+                : 'Use your ERP credentials.'}
             </p>
 
             {errorMsg && (
@@ -181,31 +187,33 @@ export default function LoginPage() {
           </div>
 
           {/* Quick Demo Accounts */}
-          <div className="mt-6">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
-              One-Click Demo Roles
-            </p>
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              {DEMO_CREDENTIALS.map((cred) => (
-                <button
-                  key={cred.email}
-                  type="button"
-                  onClick={() => quickLogin(cred.email, cred.password)}
-                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-left transition hover:border-indigo-300 hover:bg-indigo-50/40"
-                >
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-slate-900">
-                      {ROLE_DEFINITIONS[cred.role].label}
-                    </p>
-                    <p className="truncate font-mono text-[11px] text-slate-500">{cred.email}</p>
-                  </div>
-                  <span className="ml-2 shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
-                    Sign in
-                  </span>
-                </button>
-              ))}
+          {SHOW_DEMO_ACCOUNTS && (
+            <div className="mt-6">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                One-Click Demo Roles
+              </p>
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {DEMO_CREDENTIALS.map((cred) => (
+                  <button
+                    key={cred.email}
+                    type="button"
+                    onClick={() => quickLogin(cred.email, cred.password)}
+                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-left transition hover:border-indigo-300 hover:bg-indigo-50/40"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-xs font-semibold text-slate-900">
+                        {ROLE_DEFINITIONS[cred.role].label}
+                      </p>
+                      <p className="truncate font-mono text-[11px] text-slate-500">{cred.email}</p>
+                    </div>
+                    <span className="ml-2 shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600">
+                      Sign in
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

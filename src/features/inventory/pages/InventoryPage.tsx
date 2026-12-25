@@ -255,9 +255,9 @@ export default function InventoryPage() {
                       {tx.quantity_change >= 0 ? `+${tx.quantity_change}` : tx.quantity_change}
                     </td>
                     <td className="px-4 py-3 text-right font-medium text-slate-900">
-                      {formatNumber(tx.balance_after)}
+                      {tx.balance_after === undefined ? '—' : formatNumber(tx.balance_after)}
                     </td>
-                    <td className="px-4 py-3 text-slate-700">{tx.performed_by}</td>
+                    <td className="px-4 py-3 text-slate-700">{tx.performed_by ?? '—'}</td>
                     <td className="px-4 py-3">
                       <p className="text-xs text-slate-700">{tx.notes}</p>
                       <p className="text-[11px] text-slate-400">{formatDateTime(tx.created_at)}</p>
@@ -313,7 +313,9 @@ export default function InventoryPage() {
                   </div>
                   <p className="mt-1 font-semibold text-slate-900">{rm.name}</p>
                   <p className="mt-0.5 text-xs text-slate-500">
-                    Preferred: {rm.preferred_supplier_name} ({rm.lead_time_days}d lead) · Safety:{' '}
+                    {rm.preferred_supplier_name &&
+                      `Preferred: ${rm.preferred_supplier_name} (${rm.lead_time_days}d lead) · `}
+                    Safety:{' '}
                     {rm.safety_stock} {rm.uom}
                   </p>
                 </div>
@@ -336,16 +338,20 @@ export default function InventoryPage() {
                 <WarehouseIcon className="h-5 w-5 text-slate-400" />
               </div>
               <div className="mt-4">
-                <div className="flex justify-between text-xs font-medium text-slate-600">
-                  <span>Capacity Utilization</span>
-                  <span>{wh.capacity_utilization}%</span>
-                </div>
-                <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className="h-full rounded-full bg-indigo-600"
-                    style={{ width: `${wh.capacity_utilization}%` }}
-                  />
-                </div>
+                {wh.capacity_utilization !== undefined && (
+                  <>
+                    <div className="flex justify-between text-xs font-medium text-slate-600">
+                      <span>Capacity Utilization</span>
+                      <span>{wh.capacity_utilization}%</span>
+                    </div>
+                    <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div
+                        className="h-full rounded-full bg-indigo-600"
+                        style={{ width: `${wh.capacity_utilization}%` }}
+                      />
+                    </div>
+                  </>
+                )}
                 <p className="mt-3 text-xs text-slate-500">Manager: {wh.manager_name}</p>
               </div>
             </div>
