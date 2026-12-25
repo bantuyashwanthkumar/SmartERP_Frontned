@@ -1591,3 +1591,16 @@ finance, and AI-assisted decision support in one end-to-end business workflow.
 ```
 
 ---
+
+## License
+
+This project is for educational and portfolio purposes.
+
+---
+
+## Author
+
+Your Name  
+GitHub: https://github.com/your-username  
+LinkedIn: https://www.linkedin.com/in/your-username  
+Portfolio: https://your-portfolio-link.com  
