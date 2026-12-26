@@ -9,8 +9,12 @@ import { DEMO_CREDENTIALS, ROLE_DEFINITIONS } from '../../../constants/roles';
 import { useAuth } from '../../../hooks/useAuth';
 import { useToast } from '../../../hooks/useToast';
 
-// Seeded accounts have well-known passwords, so production builds never offer them
-const SHOW_DEMO_ACCOUNTS = USE_DEMO_DATA || import.meta.env.DEV;
+// Seeded accounts have well-known passwords, so production builds only offer them
+// when explicitly built with VITE_SHOW_DEMO_ACCOUNTS=true (local or demo use)
+const SHOW_DEMO_ACCOUNTS =
+  USE_DEMO_DATA ||
+  import.meta.env.DEV ||
+  import.meta.env.VITE_SHOW_DEMO_ACCOUNTS === 'true';
 
 const loginSchema = z.object({
   email: z.string().email('Enter a valid work email'),
